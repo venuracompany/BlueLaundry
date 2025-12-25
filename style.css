@@ -1,0 +1,105 @@
+/* --- GIỮ NGUYÊN TOÀN BỘ CSS CŨ --- */
+/* (Copy từ file style.css cũ của bạn vào đây) */
+
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --bg: #f5f7fa;
+    --white: #ffffff;
+    --text: #333333;
+    --gray: #6c757d;
+    --border: #e9ecef;
+    --success: #28a745;
+    --max-width: 800px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+
+body { background-color: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 120px; }
+
+/* LAYOUT */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 15px; }
+.hidden { display: none !important; } /* QUAN TRỌNG: Để ẩn các bước */
+
+/* HEADER */
+header { background: var(--white); padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+.header-content { display: flex; align-items: center; justify-content: space-between; }
+.page-title { font-weight: 700; font-size: 18px; }
+
+/* STEPPER */
+.stepper { display: flex; justify-content: center; margin: 10px 0 0; gap: 10px; }
+.step-dot { width: 30px; height: 6px; background: #e0e0e0; border-radius: 3px; transition: 0.3s; }
+.step-dot.active { background: var(--primary); }
+.step-dot.completed { background: var(--success); }
+
+/* COMPONENTS */
+.card { background: var(--white); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+.section-title { font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* INPUTS */
+input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; margin-bottom: 15px; outline: none; transition: 0.2s; background: white; }
+input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+
+/* PRODUCT GRID */
+.product-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+@media (min-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+.product-item { display: flex; align-items: center; background: var(--white); padding: 15px; border-radius: 12px; border: 1px solid transparent; transition: 0.2s; }
+.product-item:hover { border-color: var(--primary); transform: translateY(-2px); }
+.thumb { width: 50px; height: 50px; background: #f0f4f8; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-right: 15px; }
+.p-info { flex: 1; }
+.p-name { font-weight: 600; display: block; }
+.p-price { color: var(--primary); font-weight: 700; font-size: 15px; }
+
+/* QTY CONTROL */
+.qty-control { display: flex; align-items: center; gap: 8px; }
+.btn-qty { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; font-weight: bold; color: var(--primary); }
+.btn-qty:hover { background: var(--primary); color: white; }
+
+/* TABS */
+.category-tabs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; margin-bottom: 15px; }
+.tab-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--white); cursor: pointer; white-space: nowrap; font-size: 14px; }
+.tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* BOTTOM BAR */
+.bottom-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--white); border-top: 1px solid var(--border); padding: 15px; box-shadow: 0 -4px 20px rgba(0,0,0,0.05); z-index: 999; }
+.bottom-content { max-width: var(--max-width); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.btn-primary { background: var(--primary); color: white; padding: 12px 30px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 16px; transition: 0.2s; }
+.btn-primary:hover { background: var(--primary-dark); }
+.back-link { text-decoration: none; color: var(--text); font-size: 20px; display: flex; align-items: center; cursor: pointer; }
+
+/* LOGISTICS & PERSONALIZATION */
+.option-group { display: flex; gap: 15px; margin-bottom: 15px; }
+.radio-label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14px; }
+.radio-label input[type="radio"] { display: none; }
+.radio-label:has(input:checked) { background-color: #eef7ff; border-color: var(--primary); color: var(--primary); font-weight: 600; }
+
+.method-switch { display: flex; background: #e9ecef; padding: 5px; border-radius: 10px; margin-bottom: 20px; }
+.method-btn { flex: 1; padding: 12px; border: none; background: transparent; cursor: pointer; font-weight: 600; color: var(--gray); border-radius: 8px; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.method-btn.active { background: var(--white); color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.kiosk-map-placeholder { width: 100%; height: 150px; background-color: #eef2f5; background-image: url('https://img.freepik.com/free-vector/map-location-destination-navigation-pointer-vector_53876-126941.jpg?w=740'); background-size: cover; background-position: center; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--border); position: relative; }
+.kiosk-tag { position: absolute; bottom: 10px; left: 10px; background: white; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2); color: var(--primary); }
+.logistics-note { font-size: 13px; color: #856404; background-color: #fff3cd; padding: 10px; border-radius: 6px; margin-top: 10px; border: 1px solid #ffeeba; }
+.time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.time-btn { padding: 10px; border: 1px solid var(--border); border-radius: 8px; text-align: center; cursor: pointer; background: var(--white); }
+.time-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* BILL & TOAST */
+.bill-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+.bill-divider { border-top: 1px dashed #ddd; margin: 15px 0; }
+.badge-method { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+.badge-shipper { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
+.badge-kiosk { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.payment-opt { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+.payment-opt:hover { border-color: var(--primary); background: #f8fbff; }
+.payment-opt.active { border-color: var(--primary); background: #eef7ff; box-shadow: 0 2px 5px rgba(0,123,255,0.1); }
+.radio-circle { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; position: relative; }
+.payment-opt.active .radio-circle { border-color: var(--primary); }
+.payment-opt.active .radio-circle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 8px; height: 8px; background: var(--primary); border-radius: 50%; }
+
+#toast-container { position: fixed; top: 20px; right: 20px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; }
+.toast { background: white; min-width: 280px; padding: 16px 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; font-size: 15px; animation: slideIn 0.3s ease forwards; border-left: 5px solid #ccc; }
+.toast.success { border-left-color: #28a745; } .toast.success .icon { color: #28a745; }
+.toast.error { border-left-color: #dc3545; } .toast.error .icon { color: #dc3545; }
+.toast.info { border-left-color: #007bff; } .toast.info .icon { color: #007bff; }
+@keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); } }

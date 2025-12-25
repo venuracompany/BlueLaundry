@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueLaundry - Dịch vụ giặt là 4.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div id="btnBackHeader" class="back-link hidden" onclick="goBack()">←</div>
+                <div class="page-title">BlueLaundry</div>
+                <div style="width:20px"></div> </div>
+            <div class="stepper">
+                <div id="dot-1" class="step-dot active"></div>
+                <div id="dot-2" class="step-dot"></div>
+                <div id="dot-3" class="step-dot"></div>
+            </div>
+        </div>
+    </header>
+
+    <div id="view-step-1" class="active-view">
+        <div class="container" style="margin-top: 20px;">
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="filterCat('all', this)">Tất cả</button>
+                <button class="tab-btn" onclick="filterCat('daily', this)">Giặt sấy</button>
+                <button class="tab-btn" onclick="filterCat('dry', this)">Giặt khô/Hấp</button>
+                <button class="tab-btn" onclick="filterCat('combo', this)">📦 Gói Combo</button>
+            </div>
+
+            <div class="product-grid" id="productGrid" style="margin-bottom: 25px;"></div>
+
+            <div class="card" style="border: 1px solid var(--primary);">
+                <div class="section-title">✨ Tùy chỉnh dịch vụ</div>
+                <label style="font-weight:600; font-size:14px; margin-bottom:5px; display:block">Chọn mùi hương:</label>
+                <select id="scent">
+                    <option value="Hương Nắng Mai (Comfort)">Hương Nắng Mai (Comfort)</option>
+                    <option value="Hương Hoa Hồng (Downy)">Hương Hoa Hồng (Downy)</option>
+                    <option value="Hương Nước Hoa (Premium)">Hương Nước Hoa (Premium)</option>
+                    <option value="Không mùi (Dị ứng)">Không mùi (Dị ứng)</option>
+                </select>
+                <label style="font-weight:600; font-size:14px; margin-bottom:5px; display:block">Quy cách trả đồ:</label>
+                <div class="option-group">
+                    <label class="radio-label"><input type="radio" name="folding" value="Gấp gọn" checked><span>👕 Gấp gọn</span></label>
+                    <label class="radio-label"><input type="radio" name="folding" value="Móc treo"><span>👔 Móc treo</span></label>
+                </div>
+                <label style="font-weight:600; font-size:14px; margin-bottom:5px; display:block">Ghi chú đặc biệt:</label>
+                <textarea id="note" rows="2" placeholder="VD: Áo sơ mi trắng giặt riêng..."></textarea>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            <div class="bottom-content">
+                <div><div style="font-size:13px; color:var(--gray)">Tổng tạm tính:</div><div style="font-size:18px; font-weight:bold; color:var(--primary)" id="totalPrice">0đ</div></div>
+                <button class="btn-primary" onclick="goToStep2()">Tiếp tục ></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-step-2" class="hidden">
+        <div class="container" style="margin-top: 20px;">
+            <div class="card">
+                <div class="section-title">👤 Người liên hệ</div>
+                <input type="text" id="inpName" placeholder="Họ và tên của bạn">
+                <input type="tel" id="inpPhone" placeholder="Số điện thoại (Nhận mã OTP mở tủ)">
+            </div>
+
+            <div class="method-switch">
+                <button class="method-btn active" onclick="switchMethod('shipper', this)"><span>🛵</span> Shipper lấy tận nơi</button>
+                <button class="method-btn" onclick="switchMethod('kiosk', this)"><span>🏢</span> Gửi Kiosk 24/7</button>
+            </div>
+
+            <div id="form-shipper" class="card">
+                <div class="section-title">📍 Địa chỉ & Lịch lấy</div>
+                <textarea id="inpAddress" rows="2" placeholder="Số nhà, Tên tòa nhà..."></textarea>
+                <label style="font-weight:600; font-size:14px; color:#666">Ngày lấy đồ:</label>
+                <input type="date" id="dateInput">
+                <label style="font-weight:600; font-size:14px; color:#666">Khung giờ (Tuyến cố định):</label>
+                <div class="time-grid">
+                    <div class="time-btn" onclick="selectTime(this)">09:00 - 11:00</div>
+                    <div class="time-btn active" onclick="selectTime(this)">14:00 - 16:00</div>
+                    <div class="time-btn" onclick="selectTime(this)">19:00 - 21:00</div>
+                </div>
+                <div class="logistics-note">💡 <b>Lưu ý:</b> Shipper di chuyển theo tuyến cố định. Vui lòng chuẩn bị đồ trước 15 phút.</div>
+            </div>
+
+            <div id="form-kiosk" class="card hidden">
+                <div class="section-title">🏢 Chọn điểm gửi đồ</div>
+                <div class="kiosk-map-placeholder"><div class="kiosk-tag">📍 Bạn đang ở gần đây</div></div>
+                <label style="font-weight:600; font-size:14px; color:#666">Danh sách Kiosk gần bạn:</label>
+                <select id="kioskSelect" style="margin-top:5px">
+                    <option value="">-- Chọn điểm Kiosk --</option>
+                    <option value="Kiosk A1 - Sảnh Chung cư BlueMoon">Kiosk A1 - Sảnh Chung cư BlueMoon</option>
+                    <option value="Kiosk B3 - Cổng KTX Đại học">Kiosk B3 - Cổng KTX Đại học</option>
+                    <option value="Kiosk C2 - Tòa nhà TechOffice">Kiosk C2 - Tòa nhà TechOffice</option>
+                </select>
+                <div class="logistics-note" style="background-color:#d1ecf1; border-color:#bee5eb; color:#0c5460;">ℹ️ <b>Hướng dẫn:</b> Sau khi đặt đơn, bạn sẽ nhận được <b>QR Code</b> để mở tủ 24/7.</div>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            <div class="bottom-content">
+                <div style="font-size:14px; color:var(--gray)">Bước 2/3</div>
+                <button class="btn-primary" onclick="goToStep3()">Xác nhận ></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-step-3" class="hidden">
+        <div class="container" style="margin-top: 20px;">
+            <div class="card">
+                <div class="section-title">📦 Thông tin Giao nhận</div>
+                <div id="methodBadge"></div>
+                <div class="bill-row"><span style="color:#666">Khách hàng:</span><span style="font-weight:500" id="reviewName">...</span></div>
+                <div class="bill-row"><span style="color:#666">SĐT:</span><span style="font-weight:500" id="reviewPhone">...</span></div>
+                <div class="bill-row"><span style="color:#666" id="labelAddress">Địa chỉ:</span><span style="font-weight:500; text-align:right; max-width:60%" id="reviewAddress">...</span></div>
+                <div class="bill-row"><span style="color:#666">Thời gian:</span><span style="font-weight:bold; color:var(--primary)" id="reviewTime">...</span></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">🧾 Chi tiết đơn hàng</div>
+                <div id="reviewItems"></div>
+                <div id="reviewPrefs" style="margin-top:10px; padding:10px; background:#f9f9f9; border-radius:8px; font-size:13px; color:#555"></div>
+                <div class="bill-divider"></div>
+                <div class="bill-row"><span>Tạm tính:</span><span id="reviewSubtotal">0đ</span></div>
+                <div class="bill-row"><span>Phí vận chuyển:</span><span id="reviewShipFee">0đ</span></div>
+                <div class="bill-row" style="margin-top:15px; font-size:18px; font-weight:bold; align-items:center"><span>TỔNG CỘNG:</span><span style="color:var(--primary); font-size:22px" id="reviewTotal">0đ</span></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">💳 Thanh toán</div>
+                <div class="payment-opt active" onclick="selectPayment(this)"><div class="radio-circle"></div><div><b>Tiền mặt / COD</b></div></div>
+                <div class="payment-opt" onclick="selectPayment(this)"><div class="radio-circle"></div><div><b>Chuyển khoản QR</b></div></div>
+                <div class="payment-opt" onclick="selectPayment(this)"><div class="radio-circle"></div><div><b>Ví MoMo</b></div></div>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            <div class="bottom-content" style="justify-content: center;">
+                <button class="btn-primary" style="width:100%; max-width:400px; background:var(--success); font-size:18px" onclick="confirmOrder()">XÁC NHẬN ĐẶT DỊCH VỤ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
